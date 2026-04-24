@@ -15,8 +15,16 @@ const addtask = () => {
     const text = taskInput.value.trim();
 
     if(text){
+        const exist = tasks.some(task => 
+            task.text.toLowerCase()===text.toLowerCase()
+        );
+        if(exist){
+          alert("This tasks already exists!");
+          taskInput.value="";
+          return
+        }
         tasks.push({text: text, completed: false});
-
+        taskInput.value = "";
         updateTaskList();
         updateStatus();
         savetasks();
